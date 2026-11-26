@@ -13,7 +13,7 @@ Aplicação que permite ao usuário enviar documentos PDF (slides, apostilas, ar
 | Linguagem / Interface | Python + Streamlit |
 | Banco de dados vetorial | ChromaDB (persistente, métrica cosseno) |
 | Embeddings | Gemini `gemini-embedding-001` |
-| LLM | Gemini `gemini-2.5-flash` |
+| LLM | Gemini `gemini-3.5-flash-lite` |
 | Leitura de PDF | pypdf |
 
 ## Arquitetura (fluxo RAG)
