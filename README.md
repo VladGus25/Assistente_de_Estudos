@@ -1,6 +1,6 @@
 # 📚 Assistente de Estudos com Banco Vetorial + RAG
 
-Trabalho de Composição – Projeto de Banco de Dados (3ª Nota)
+Projeto de Banco de Dados
 
 ## Descrição e objetivo
 
