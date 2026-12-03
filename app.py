@@ -16,6 +16,7 @@ load_dotenv()
 EMBED_MODEL = os.getenv("EMBED_MODEL", "gemini-embedding-001")
 LLM_MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
 TOP_K = 4
+MIN_SIMILARITY = 0.65
 
 # Instruções de estilo: definem COMO o assistente escreve em todas as respostas
 ESTILO = """Você é um assistente de estudos para estudantes universitários brasileiros.
@@ -152,7 +153,7 @@ def buscar(pergunta, k=TOP_K):
         n_results=k
     )
 
-    return [
+    trechos = [
         {"texto": d, "meta": m, "score": 1 - dist}
         for d, m, dist in zip(
             r["documents"][0],
@@ -160,6 +161,14 @@ def buscar(pergunta, k=TOP_K):
             r["distances"][0]
         )
     ]
+
+    # Mantém somente os trechos que atingem o limite de similaridade
+    trechos_relevantes = [
+        t for t in trechos
+        if t["score"] >= MIN_SIMILARITY
+    ]
+
+    return trechos_relevantes
 
 
 # ---------- 4. Geração (RAG) ----------
@@ -325,10 +334,8 @@ if pergunta:
             with st.spinner("Buscando trechos e gerando resposta..."):
                 trechos = buscar(pergunta)
 
-                if trechos:
-                    resposta = responder(pergunta, trechos)
-                else:
-                    resposta = "Não foram encontrados trechos relevantes."
+                # Mesmo sem trechos relevantes, permite uma resposta geral
+                resposta = responder(pergunta, trechos)
 
         except Exception:
             resposta = (
