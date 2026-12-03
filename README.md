@@ -146,6 +146,9 @@ Assistente_de_Estudos/
 ```
 
 O diretório `chroma_db` armazena os dados do banco vetorial quando a aplicação é executada localmente. Ele não deve ser enviado ao GitHub.
+## Demonstração do projeto
+
+[Assistir ao vídeo](https://drive.google.com/file/d/1eNen-mW_ZrDKcwFvMkDbR7heKXvqyy32/view?usp=sharing)
 
 ## Aplicação online
 
