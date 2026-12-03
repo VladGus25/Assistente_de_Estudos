@@ -1,3 +1,4 @@
+
 import os
 import time
 
@@ -133,10 +134,8 @@ with st.sidebar:
     st.header("Documentos")
     arquivos = st.file_uploader("Envie PDFs", type="pdf", accept_multiple_files=True)
 
-    # Ao abrir o app, começa com a base vazia (sem sobras de testes antigos)
+    # Mantém a coleção existente no ChromaDB ao iniciar o aplicativo
     if "assinatura" not in st.session_state:
-        db.delete_collection("documentos")
-        col = db.get_or_create_collection("documentos", metadata={"hnsw:space": "cosine"})
         st.session_state["assinatura"] = None
 
     # Indexação automática: quando os PDFs enviados mudam, a base é
